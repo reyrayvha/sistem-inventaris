@@ -1,5 +1,9 @@
 <?php
 
+use App\Exceptions\ApiErrorRenderer;
+use App\Exceptions\ApiException;
+use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,8 +18,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        $middleware->alias([
+            'aktif' => EnsureAccountIsActive::class,
+            'admin' => EnsureUserIsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Penolakan aturan bisnis bukan bug, jadi tidak perlu masuk log.
+        $exceptions->dontReport(ApiException::class);
+        $exceptions->render(new ApiErrorRenderer);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
