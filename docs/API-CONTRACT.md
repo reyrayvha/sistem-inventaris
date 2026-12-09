@@ -173,7 +173,7 @@ Tidak ada endpoint untuk mengubah atau menghapus transaksi.
 ```json
 {
   "id": 10,
-  "created_at": "2026-12-04T03:00:00Z",
+  "tanggal_transaksi": "2026-12-04T03:00:00Z",
   "jenis_transaksi": "KELUAR",
   "item": { "id": 1, "kode_barang": "BRG-001", "nama_barang": "Mouse Wireless", "satuan": "pcs" },
   "jumlah_perubahan": -3,
@@ -207,9 +207,6 @@ Tanda `*` pada request berarti wajib.
 | 4 | Admin perlu mengubah data akun atau reset password? | Belum ada, karena laporan hanya menyebut tambah dan nonaktifkan |
 | 5 | Kategori dan supplier perlu halaman (`page`)? | Tidak, datanya sedikit |
 
-## 9. Perubahan ERD yang diperlukan
+## 9. Acuan skema
 
-- `users.is_active` (boolean, default `true`)
-- `categories.deskripsi` (opsional)
-- `stock_histories.created_at`
-- `categories.nama_kategori` unik
+Skema mengikuti ERD di laporan bagian D (Gambar 7), diperiksa 8 Desember 2026. Waktu pada riwayat diambil dari `transactions.tanggal_transaksi`.

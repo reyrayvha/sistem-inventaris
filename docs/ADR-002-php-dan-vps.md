@@ -87,7 +87,7 @@ docs/
 
 ## 6. Aturan penting
 
-Perbaikan ERD (ADR-001 bagian 6.3), draf API Contract (bagian 7), cara kerja git, uji wajib, dan tahapan tetap berlaku.
+Skema database mengikuti ERD di laporan bagian D (Gambar 7), menggantikan usulan ADR-001 bagian 6.3. Draf API diganti [API-CONTRACT.md](API-CONTRACT.md). Cara kerja git, uji wajib, dan tahapan tetap berlaku.
 
 | Hal | Cara |
 |---|---|

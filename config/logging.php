@@ -61,6 +61,8 @@ return [
         'single' => [
             'driver' => 'single',
             'path' => storage_path('logs/laravel.log'),
+            // Di Docker lokal, artisan (root) dan web (www-data) menulis file yang sama.
+            'permission' => env('APP_ENV') === 'local' ? 0666 : 0644,
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
