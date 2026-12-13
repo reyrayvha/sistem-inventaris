@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\HistoryController;
 use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +30,13 @@ Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
     Route::post('/transactions/in', [TransactionController::class, 'in']);
     Route::post('/transactions/out', [TransactionController::class, 'out']);
     Route::post('/transactions/adjustment', [TransactionController::class, 'adjustment']);
+
+    // Pemantauan dan laporan: Admin dan Petugas.
+    Route::get('/histories', [HistoryController::class, 'index']);
+    Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
+    Route::get('/reports', [ReportController::class, 'index']);
+    // Ekspor berat, jadi dibatasi 10 kali per menit.
+    Route::get('/reports/export', [ReportController::class, 'export'])->middleware('throttle:10,1');
 
     // Khusus Admin: endpoint kelola data ditaruh di sini.
     Route::middleware('admin')->group(function () {

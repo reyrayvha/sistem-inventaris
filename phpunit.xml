@@ -29,6 +29,7 @@
         <env name="DB_USERNAME" value="inventaris" force="true"/>
         <env name="DB_PASSWORD" value="inventaris_dev" force="true"/>
         <env name="DB_URL" value=""/>
+        <env name="EXCEL_TEMP_PATH" value="/tmp/laravel-excel-test"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
