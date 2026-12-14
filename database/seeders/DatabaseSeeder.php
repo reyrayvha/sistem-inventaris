@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,11 +13,25 @@ class DatabaseSeeder extends Seeder
     {
         $now = now();
 
+        // Password akun contoh dibaca dari SEED_PASSWORD. Di lokal boleh kosong,
+        // di produksi wajib diisi agar tidak ada akun dengan password yang diketahui umum.
+        $password = config('app.seed_password');
+
+        if (blank($password)) {
+            if (app()->isProduction()) {
+                throw new RuntimeException('SEED_PASSWORD wajib diisi di produksi.');
+            }
+
+            $password = 'password123';
+        }
+
+        $hashPassword = Hash::make($password);
+
         // Akun Uji (sesuai Mockup)
         $adminId = DB::table('users')->insertGetId([
             'nama' => 'Administrator Utama',
             'email' => 'admin@inventaris.id',
-            'password' => Hash::make('password123'),
+            'password' => $hashPassword,
             'role' => 'ADMIN',
             'is_active' => true,
             'created_at' => $now,
@@ -26,7 +41,7 @@ class DatabaseSeeder extends Seeder
         DB::table('users')->insert([
             'nama' => 'Budi Petugas Gudang',
             'email' => 'gudang@inventaris.id',
-            'password' => Hash::make('password123'),
+            'password' => $hashPassword,
             'role' => 'PETUGAS',
             'is_active' => true,
             'created_at' => $now,

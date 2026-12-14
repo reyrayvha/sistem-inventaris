@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        // Batas umum semua endpoint API (limiter 'api' di AppServiceProvider).
+        $middleware->throttleApi();
         $middleware->alias([
             'aktif' => EnsureAccountIsActive::class,
             'admin' => EnsureUserIsAdmin::class,
