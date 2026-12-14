@@ -56,7 +56,10 @@ Berlaku di semua endpoint yang relevan, jadi tidak diulang di tabel.
 | 404 | `NOT_FOUND` | Data tidak ada |
 | 419 | `CSRF_MISMATCH` | Token CSRF tidak cocok |
 | 422 | `VALIDATION_ERROR` | Input tidak valid |
-| 429 | `TOO_MANY_REQUESTS` | Terlalu banyak percobaan |
+| 429 | `TOO_MANY_REQUESTS` | Terlalu banyak percobaan (login 5/menit, ekspor 10/menit, semua endpoint 120/menit) |
+| 500 | `SERVER_ERROR` | Kesalahan server; detail tidak ditampilkan |
+
+Pesan di `fields` berbahasa Indonesia, misalnya `"Nama supplier wajib diisi."`.
 
 Di tabel, **Semua** berarti Admin dan Petugas yang sudah login.
 
@@ -70,6 +73,7 @@ Di tabel, **Semua** berarti Admin dan Petugas yang sudah login.
 | GET | `/users` | Admin | Daftar akun | - | 200 User[] |
 | POST | `/users` | Admin | Tambah akun | `nama`*, `email`* (unik), `password`* (min 8), `role`* | 201 User; 422 |
 | PATCH | `/users/{id}/status` | Admin | Aktifkan atau nonaktifkan | `is_active`* (boolean) | 200 User; 409 `CANNOT_DEACTIVATE_SELF` |
+| PATCH | `/users/{id}/password` | Admin | Atur ulang password; sesi lama user itu dihapus | `password`* (min 8), `password_confirmation`* | 200 User; 422 |
 
 ## 2. Kategori (`/categories`)
 
@@ -107,7 +111,7 @@ Di tabel, **Semua** berarti Admin dan Petugas yang sudah login.
 |---|---|---|---|---|---|
 | POST | `/transactions/in` | Semua | Barang masuk | `item_id`*, `supplier_id`*, `jumlah`* (bulat > 0), `keterangan` | 201 Transaction; 422 |
 | POST | `/transactions/out` | Semua | Barang keluar | `item_id`*, `jumlah`* (bulat > 0), `keterangan`* | 201 Transaction; 409 `INSUFFICIENT_STOCK`; 422 |
-| POST | `/transactions/adjustment` | Semua (perlu diputuskan) | Penyesuaian stok | `item_id`*, `stok_aktual`* (bulat ≥ 0), `keterangan`* (alasan) | 201 Transaction; 409 `NO_STOCK_CHANGE`; 422 |
+| POST | `/transactions/adjustment` | Semua | Penyesuaian stok | `item_id`*, `stok_aktual`* (bulat ≥ 0), `keterangan`* (alasan) | 201 Transaction; 409 `NO_STOCK_CHANGE`; 422 |
 
 Tidak ada endpoint untuk mengubah atau menghapus transaksi.
 
@@ -197,14 +201,14 @@ Tidak ada endpoint untuk mengubah atau menghapus transaksi.
 
 Tanda `*` pada request berarti wajib.
 
-## 8. Perlu diputuskan kelompok
+## 8. Keputusan kelompok
 
-| No | Pertanyaan | Isi draf saat ini |
+| No | Pertanyaan | Keputusan |
 |---|---|---|
 | 1 | Bolehkah Petugas melakukan penyesuaian stok? | Boleh, mengikuti skenario use case |
 | 2 | Penyesuaian dengan selisih nol? | Ditolak (`NO_STOCK_CHANGE`) |
 | 3 | `keterangan` barang keluar wajib? | Wajib; barang masuk opsional |
-| 4 | Admin perlu mengubah data akun atau reset password? | Belum ada, karena laporan hanya menyebut tambah dan nonaktifkan |
+| 4 | Admin perlu mengubah data akun atau reset password? | Reset password oleh Admin (`PATCH /users/{id}/password`), karena aplikasi tidak mengirim email. Ubah data akun tidak ada |
 | 5 | Kategori dan supplier perlu halaman (`page`)? | Tidak, datanya sedikit |
 
 ## 9. Acuan skema
