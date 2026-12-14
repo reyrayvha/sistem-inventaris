@@ -1,0 +1,62 @@
+<?php
+
+// Pesan validasi bahasa Indonesia, hanya untuk aturan yang dipakai di aplikasi ini.
+// Aturan lain otomatis memakai bahasa Inggris (fallback_locale).
+return [
+    'after_or_equal' => ':Attribute harus tanggal yang sama atau setelah :date.',
+    'boolean' => ':Attribute harus bernilai true atau false.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':Attribute bukan tanggal yang valid.',
+    'date_format' => ':Attribute harus berformat :format.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'enum' => ':Attribute yang dipilih tidak valid.',
+    'exists' => ':Attribute yang dipilih tidak ditemukan.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'max' => [
+        'numeric' => ':Attribute tidak boleh lebih dari :max.',
+        'string' => ':Attribute tidak boleh lebih dari :max karakter.',
+        'array' => ':Attribute tidak boleh lebih dari :max item.',
+        'file' => ':Attribute tidak boleh lebih dari :max kilobyte.',
+    ],
+    'min' => [
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+        'array' => ':Attribute minimal :min item.',
+        'file' => ':Attribute minimal :min kilobyte.',
+    ],
+    'numeric' => ':Attribute harus berupa angka.',
+    'required' => ':Attribute wajib diisi.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah digunakan.',
+
+    // Nama field yang lebih mudah dibaca di pesan error.
+    'attributes' => [
+        'nama' => 'nama',
+        'email' => 'email',
+        'password' => 'password',
+        'role' => 'role',
+        'is_active' => 'status aktif',
+        'nama_kategori' => 'nama kategori',
+        'deskripsi' => 'deskripsi',
+        'kode_barang' => 'kode barang',
+        'nama_barang' => 'nama barang',
+        'category_id' => 'kategori',
+        'satuan' => 'satuan',
+        'stok_minimum' => 'stok minimum',
+        'nama_supplier' => 'nama supplier',
+        'kontak' => 'kontak',
+        'alamat' => 'alamat',
+        'item_id' => 'barang',
+        'supplier_id' => 'supplier',
+        'jumlah' => 'jumlah',
+        'stok_aktual' => 'stok aktual',
+        'keterangan' => 'keterangan',
+        'jenis' => 'jenis transaksi',
+        'from' => 'tanggal awal',
+        'to' => 'tanggal akhir',
+        'format' => 'format',
+        'page' => 'halaman',
+        'per_page' => 'jumlah per halaman',
+    ],
+];
