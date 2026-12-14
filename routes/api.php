@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\SupplierController;
+use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['data' => ['status' => 'ok']]));
@@ -21,6 +22,11 @@ Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
 
     // Semua yang sudah login boleh melihat daftar supplier.
     Route::get('/suppliers', [SupplierController::class, 'index']);
+
+    // Transaksi stok: Admin dan Petugas. Tidak ada alamat untuk ubah atau hapus.
+    Route::post('/transactions/in', [TransactionController::class, 'in']);
+    Route::post('/transactions/out', [TransactionController::class, 'out']);
+    Route::post('/transactions/adjustment', [TransactionController::class, 'adjustment']);
 
     // Khusus Admin: endpoint kelola data ditaruh di sini.
     Route::middleware('admin')->group(function () {
