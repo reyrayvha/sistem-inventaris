@@ -48,8 +48,17 @@ class ApiErrorRenderer
             return $this->json($e->getStatusCode(), $code, $message, headers: $e->getHeaders());
         }
 
-        // Error lain (500) ditangani Laravel; detailnya tersembunyi jika APP_DEBUG=false.
-        return null;
+        // Saat debug, biarkan Laravel menampilkan detail error untuk developer.
+        if (config('app.debug')) {
+            return null;
+        }
+
+        // Error tak terduga: format tetap sama, tanpa membocorkan detail ke pengguna.
+        $status = $e instanceof HttpExceptionInterface ? $e->getStatusCode() : 500;
+
+        return $this->json($status, $status >= 500 ? 'SERVER_ERROR' : 'HTTP_ERROR', $status >= 500
+            ? 'Terjadi kesalahan pada server. Coba lagi nanti.'
+            : 'Permintaan tidak dapat diproses.');
     }
 
     private function json(int $status, string $code, string $message, ?array $fields = null, array $headers = []): JsonResponse

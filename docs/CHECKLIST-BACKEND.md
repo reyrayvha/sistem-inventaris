@@ -15,10 +15,10 @@ Satu tahap dianggap **selesai** jika semua kotaknya tercentang dan `php artisan 
 
 ## Sebelum mulai
 
-- [ ] Jobdesk kelompok sudah dibagi
+- [x] Jobdesk kelompok sudah dibagi
 - [ ] API Contract disetujui
-- [ ] Diputuskan: Petugas boleh penyesuaian stok atau tidak
-- [ ] Diputuskan: perlu reset password atau tidak
+- [x] Diputuskan: Petugas boleh penyesuaian stok
+- [x] Diputuskan: reset password dilakukan oleh Admin
 - [ ] Dosen mengizinkan Laravel
 - [x] Repo GitHub dan struktur folder
 - [x] Docker: PHP, Nginx, MariaDB
@@ -29,7 +29,7 @@ Satu tahap dianggap **selesai** jika semua kotaknya tercentang dan `php artisan 
 - [x] Model, relasi, dan enum
 - [x] CHECK stok dan jumlah, satu riwayat per transaksi (`feat/transactions`)
 - [ ] Selaraskan kolom dengan ERD (`created_at`, `updated_at`, `remember_token`) atau perbarui ERD
-- [ ] Password akun contoh tidak ditulis di kode
+- [x] Password akun contoh di produksi wajib dari `SEED_PASSWORD`
 
 ## Tahap 2: Login dan hak akses (`feat/auth`)
 
@@ -42,20 +42,21 @@ Satu tahap dianggap **selesai** jika semua kotaknya tercentang dan `php artisan 
 
 ## Tahap 3: Kelola akun (`feat/users`)
 
-- [ ] Daftar dan tambah akun (Admin)
-- [ ] Aktifkan/nonaktifkan; tidak bisa menonaktifkan diri sendiri
-- [ ] Tes
+- [x] Daftar dan tambah akun (Admin)
+- [x] Aktifkan/nonaktifkan; tidak bisa menonaktifkan diri sendiri
+- [x] Reset password oleh Admin, sesi lama user dihapus (`feat/reset-password`)
+- [x] Tes
 
 ## Tahap 4: Master data
 
 Kategori dikerjakan pertama sebagai contoh pola untuk dua lainnya.
 
-- [ ] CRUD kategori (`feat/categories`)
+- [x] CRUD kategori (`feat/categories`)
 - [x] CRUD supplier (`feat/suppliers`)
-- [ ] CRUD barang, pencarian dan filter (`feat/items`)
-- [ ] Tolak hapus data yang masih dipakai (409)
-- [ ] Stok tidak bisa diubah lewat CRUD barang
-- [ ] Tes: Petugas hanya bisa melihat
+- [x] CRUD barang, pencarian dan filter (`feat/items`)
+- [x] Tolak hapus data yang masih dipakai (409)
+- [x] Stok tidak bisa diubah lewat CRUD barang
+- [x] Tes: Petugas hanya bisa melihat
 
 ## Tahap 5: Transaksi stok (`feat/transactions`)
 
@@ -73,18 +74,20 @@ Bagian paling penting.
 
 ## Tahap 6: Pemantauan dan laporan
 
-- [ ] Riwayat dengan filter dan halaman (`feat/histories`)
-- [ ] Ringkasan dashboard (`feat/dashboard`)
-- [ ] Laporan dengan filter tanggal WIB (`feat/reports`)
-- [ ] Ekspor PDF
-- [ ] Ekspor Excel
-- [ ] Tes
+- [x] Riwayat dengan filter dan halaman (`feat/reports`)
+- [x] Ringkasan dashboard (`feat/reports`)
+- [x] Laporan dengan filter tanggal WIB (`feat/reports`)
+- [x] Ekspor PDF
+- [x] Ekspor Excel, aman dari formula injection
+- [x] Tes
 
 ## Tahap 7: Finalisasi
 
+- [x] Pesan validasi bahasa Indonesia (`feat/keamanan`)
+- [x] Batas request umum dan error 500 tanpa detail (`feat/keamanan`)
 - [ ] Sambungkan dengan tampilan bersama tim frontend
 - [ ] Semua skenario use case lulus
-- [ ] `composer audit` bersih
+- [x] `composer audit` bersih (16 Desember 2026, cek ulang sebelum deploy)
 - [ ] Salin API Contract ke laporan bagian G
 
 ## Deploy (pembagian tugas perlu disepakati)
