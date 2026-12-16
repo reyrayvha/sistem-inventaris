@@ -1,18 +1,39 @@
 # Sistem Manajemen Inventaris
 
+Aplikasi web untuk mencatat barang, supplier, dan keluar masuknya stok. Setiap perubahan stok tersimpan di riwayat yang tidak bisa diubah atau dihapus.
+
 Proyek akhir Pengembangan Aplikasi Web, Kelompok 3 Kelas B.
 
-## Techstack
+## Fitur
 
-Laravel 13, PHP 8.5, MariaDB 12.3 LTS, Blade, Tailwind CSS 4, Vite 8, Nginx.
+| Fitur | Admin | Petugas |
+|---|:---:|:---:|
+| Login dan logout | ✅ | ✅ |
+| Melihat kategori, barang, dan supplier | ✅ | ✅ |
+| Menambah, mengubah, dan menghapus kategori, barang, dan supplier | ✅ | - |
+| Mencatat barang masuk, barang keluar, dan penyesuaian stok | ✅ | ✅ |
+| Melihat riwayat stok, dashboard, dan peringatan stok minimum | ✅ | ✅ |
+| Melihat laporan dan mengunduhnya (PDF dan Excel) | ✅ | ✅ |
+| Mengelola akun dan mengatur ulang password | ✅ | - |
 
-Alasan dan rencana: [docs/ADR-002-php-dan-vps.md](docs/ADR-002-php-dan-vps.md)
+**Status:** API backend untuk semua fitur di atas sudah tersedia. Halaman tampilan masih dikerjakan.
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Backend | Laravel 13, PHP 8.5, Laravel Sanctum |
+| Database | MariaDB 12.3 LTS |
+| Tampilan | Blade, Tailwind CSS 4, Vite 8 |
+| Server | Docker, Nginx |
+
+Alasan pemilihannya ada di [ADR-002](docs/ADR-002-php-dan-vps.md).
 
 ## Menjalankan di lokal
 
-Butuh Docker Desktop dan Node.js 22.12 atau lebih baru. PHP dan Composer tidak perlu dipasang.
+Butuh Git, Docker Desktop, dan Node.js 22.12 atau lebih baru. PHP dan Composer tidak perlu dipasang.
 
-Pertama kali:
+Pertama kali, jalankan berurutan:
 
 ```bash
 docker compose build
@@ -20,46 +41,82 @@ docker compose run --rm --no-deps app composer install
 cp .env.example .env
 docker compose up -d
 docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate --seed
 npm install
 npm run build
 ```
 
-Selanjutnya cukup `docker compose up -d`. Saat mengubah tampilan, jalankan `npm run dev`.
+Buka http://localhost:8080. Untuk memastikan API berjalan, buka http://localhost:8080/api/health.
 
-- Web: http://localhost:8080
-- API: http://localhost:8080/api/health
-- Database: localhost:3307
+Selanjutnya cukup `docker compose up -d`. Setelah `git pull`, jalankan juga:
+
+```bash
+docker compose exec app composer install
+docker compose exec app php artisan migrate
+```
+
+### Akun contoh
+
+Dibuat oleh `migrate --seed`, hanya untuk komputer lokal.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@inventaris.id` | `password123` |
+| Petugas | `gudang@inventaris.id` | `password123` |
+
+Password ini bisa diganti lewat `SEED_PASSWORD` di `.env` sebelum seeder dijalankan. Di server, `SEED_PASSWORD` wajib diisi.
 
 ## Perintah harian
 
-```bash
-docker compose exec app php artisan test
-docker compose exec app php artisan make:model Item -m
-docker compose exec app composer audit
-docker compose down
-```
+| Perintah | Kegunaan |
+|---|---|
+| `docker compose up -d` | Menyalakan aplikasi |
+| `docker compose down` | Mematikan aplikasi, data tetap tersimpan |
+| `docker compose exec app php artisan test` | Menjalankan semua tes |
+| `docker compose exec app vendor/bin/pint` | Merapikan format kode PHP |
+| `docker compose exec app composer audit` | Mengecek celah keamanan paket |
+| `npm run dev` | Memantau perubahan CSS dan JavaScript |
+
+Tes memakai database terpisah, jadi data lokal tidak terhapus.
 
 ## Struktur folder
 
+Backend dan tampilan ada dalam satu proyek Laravel, di folder yang berbeda.
+
 ```text
-app/
-  Enums/  Models/  Policies/  Services/
-  Http/   Controllers/{Api,Web}/  Middleware/  Requests/
-resources/views/   satu folder per fitur
-routes/            web.php, api.php
-database/          migrations/, seeders/
-docker/            konfigurasi lokal
-deploy/            konfigurasi server (diisi saat deploy)
-docs/              dokumen perancangan
+app/                 BACKEND
+  Http/              Controllers/Api, Middleware, Requests, Resources
+  Services/          aturan bisnis stok dan laporan
+  Models/ Enums/     data dan pilihan nilai tetap
+  Exports/           ekspor Excel
+routes/api.php       daftar alamat API
+database/            struktur tabel dan data contoh
+lang/id/             pesan validasi bahasa Indonesia
+tests/               tes otomatis
+
+resources/           TAMPILAN
+  views/ css/ js/    halaman, gaya, dan JavaScript
+routes/web.php       daftar alamat halaman
+
+docker/              konfigurasi lokal
+deploy/              konfigurasi server
+docs/                dokumentasi
 ```
 
-Aturan bisnis stok ditulis di `app/Services`.
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [Panduan Backend](docs/BACKEND.md) | Cara kerja backend, aturan stok, dan cara mencoba API |
+| [API Contract](docs/API-CONTRACT.md) | Semua endpoint, input, respons, dan error |
+| [Checklist Backend](docs/CHECKLIST-BACKEND.md) | Yang sudah dan belum selesai |
+| [ADR-001](docs/ADR-001-techstack-dan-rencana.md), [ADR-002](docs/ADR-002-php-dan-vps.md) | Keputusan teknis dan alasannya |
+| [Deployment](docs/deployment.md) | Pemasangan di server |
 
 ## Aturan kerja tim
 
-1. Jangan commit langsung ke `main` setelah commit awal.
-2. Buat branch `feat/nama-fitur` atau `fix/nama-bug`.
+1. Jangan commit langsung ke `main`.
+2. Buat branch dari `main` terbaru: `feat/`, `fix/`, `docs/`, atau `chore/`, diikuti nama singkat.
 3. Pesan commit diawali `feat:`, `fix:`, `docs:`, atau `chore:`.
 4. Gabungkan lewat pull request dengan minimal 1 reviewer.
 5. Jangan commit file `.env`. Commit `composer.lock` dan `package-lock.json`.
