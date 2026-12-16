@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserStatusRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -55,5 +57,18 @@ class UserController extends Controller
         ]);
 
         return new UserResource($user->fresh());
+    }
+
+    public function resetPassword(ResetPasswordRequest $request, User $user): UserResource
+    {
+        DB::transaction(function () use ($request, $user) {
+            // Model User otomatis meng-hash password.
+            $user->update(['password' => $request->validated('password')]);
+
+            // Keluarkan user dari semua perangkat yang masih login.
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+        });
+
+        return new UserResource($user);
     }
 }
