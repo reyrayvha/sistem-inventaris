@@ -107,14 +107,18 @@ deploy/              konfigurasi server
 docs/                dokumentasi
 ```
 
+Alur dari halaman sampai database dan peta file tiap fitur ada di [Struktur Web](docs/STRUKTUR-WEB.md).
+
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
+| [Struktur Web](docs/STRUKTUR-WEB.md) | **Baca ini dulu.** Cara tampilan, API, dan database bekerja bersama |
 | [Panduan Backend](docs/BACKEND.md) | Cara kerja backend, aturan stok, dan cara mencoba API |
 | [API Contract](docs/API-CONTRACT.md) | Semua endpoint, input, respons, dan error |
 | [Checklist Backend](docs/CHECKLIST-BACKEND.md) | Yang sudah dan belum selesai |
-| [ADR-001](docs/ADR-001-techstack-dan-rencana.md), [ADR-002](docs/ADR-002-php-dan-vps.md) | Keputusan teknis dan alasannya |
+| [ADR-002](docs/ADR-002-php-dan-vps.md) | Keputusan teknis yang dipakai dan alasannya |
+| [ADR-001](docs/ADR-001-techstack-dan-rencana.md) | Rencana awal (React), sudah diganti ADR-002 |
 | [Deployment](docs/deployment.md) | Pemasangan di server |
 
 ## Aturan kerja tim
@@ -133,9 +137,9 @@ docs/                dokumentasi
 
 | Nama | NIM | Peran |
 |---|---|---|
-| Farhan Fajar Mutaqien | 1247050117 | Anggota Tim |
-| Ferdinan Mahrus | 1247050064 | Anggota Tim |
+| Farhan Fajar Mutaqien | 1247050117 | Frontend |
+| Ferdinan Mahrus | 1247050064 | DevOps |
 | Fikri Ahmad Ramdani | 1247050003 | Ketua / Project Manager |
-| Lia Nurlaila | 1247040039 | Anggota Tim |
-| M. Caesar Rayvha Ul Haque | 1247050130 | Anggota Tim |
-| Meutia Hasna Syahida | 1247050079 | Anggota Tim |
+| Lia Nurlaila | 1247040039 | Backend A |
+| M. Caesar Rayvha Ul Haque | 1247050130 | Backend B |
+| Meutia Hasna Syahida | 1247050079 | Analis Sistem & Database |
