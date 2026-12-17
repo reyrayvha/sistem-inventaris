@@ -1,16 +1,5 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-    @yield('content')
-</body>
-</html>
+@props(['title' => 'Sistem Inventaris', 'page' => null])
+
 @php
     $menus = [
         ['label' => 'Dashboard & Peringatan', 'route' => '/dashboard', 'match' => 'dashboard*'],
@@ -21,8 +10,13 @@
         ['label' => 'Pengelolaan Stok', 'route' => '/stock', 'match' => 'stock*'],
         ['label' => 'Riwayat Pergerakan', 'route' => '/histories', 'match' => 'histories*'],
         ['label' => 'Laporan', 'route' => '/reports', 'match' => 'reports*'],
-        ['label' => 'Pengelola User', 'route' => '/users', 'match' => 'users*'],
     ];
+
+    $admin = auth()->user()->role === \App\Enums\Role::Admin;
+
+    if ($admin) {
+        $menus[] = ['label' => 'Pengelola User', 'route' => '/users', 'match' => 'users*'];
+    }
 @endphp
 
 <!DOCTYPE html>
@@ -30,10 +24,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Sistem Inventaris' }}</title>
+    <title>{{ $title }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" data-page="{{ $page }}" @if ($admin) data-admin @endif>
     <div class="flex min-h-screen">
         {{-- Sidebar --}}
         <aside class="w-60 shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between">
@@ -65,21 +59,19 @@
             {{-- Info User & Logout --}}
             <div class="border-t border-slate-200/70 p-4">
                 <div class="text-xs font-semibold text-slate-800">
-                    {{ auth()->user()->name ?? 'Administrator Utama' }}
+                    {{ auth()->user()->nama }}
                 </div>
                 <div class="text-[11px] text-slate-400">
-                    Role: {{ auth()->user()->role ?? 'Administrator' }}
+                    Role: {{ $admin ? 'Administrator' : 'Petugas Gudang' }}
                 </div>
 
-                <form action="{{ url('/logout') }}" method="POST" class="mt-3">
-                    @csrf
-                    <button
-                        type="submit"
-                        class="flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:text-rose-700 transition cursor-pointer"
-                    >
-                        <span>Keluar</span>
-                    </button>
-                </form>
+                <button
+                    type="button"
+                    id="logout"
+                    class="mt-3 text-xs font-medium text-rose-600 hover:text-rose-700 transition cursor-pointer"
+                >
+                    Keluar
+                </button>
             </div>
         </aside>
 
@@ -88,5 +80,8 @@
             {{ $slot }}
         </main>
     </div>
+
+    {{-- Notifikasi berhasil/gagal, diisi oleh resources/js/ui.js --}}
+    <div id="pesan" role="status" aria-live="polite" class="fixed right-6 top-6 z-50 max-w-sm space-y-2"></div>
 </body>
 </html>

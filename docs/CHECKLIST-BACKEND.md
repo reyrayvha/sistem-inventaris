@@ -85,7 +85,7 @@ Bagian paling penting.
 
 - [x] Pesan validasi bahasa Indonesia (`feat/keamanan`)
 - [x] Batas request umum dan error 500 tanpa detail (`feat/keamanan`)
-- [ ] Sambungkan dengan tampilan bersama tim frontend
+- [x] Sambungkan dengan tampilan (`feat/sambung-tampilan-api`)
 - [ ] Semua skenario use case lulus
 - [x] `composer audit` bersih (16 Desember 2026, cek ulang sebelum deploy)
 - [ ] Salin API Contract ke laporan bagian G

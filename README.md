@@ -16,7 +16,7 @@ Proyek akhir Pengembangan Aplikasi Web, Kelompok 3 Kelas B.
 | Melihat laporan dan mengunduhnya (PDF dan Excel) | ✅ | ✅ |
 | Mengelola akun dan mengatur ulang password | ✅ | - |
 
-**Status:** API backend untuk semua fitur di atas sudah tersedia. Halaman tampilan masih dikerjakan.
+**Status:** semua fitur di atas sudah bisa dipakai lewat halaman web.
 
 ## Teknologi
 
@@ -53,6 +53,8 @@ Selanjutnya cukup `docker compose up -d`. Setelah `git pull`, jalankan juga:
 ```bash
 docker compose exec app composer install
 docker compose exec app php artisan migrate
+npm install
+npm run build
 ```
 
 ### Akun contoh
@@ -96,6 +98,8 @@ tests/               tes otomatis
 
 resources/           TAMPILAN
   views/ css/ js/    halaman, gaya, dan JavaScript
+    js/api.js        penghubung halaman ke API
+    js/pages/        satu file JavaScript per halaman
 routes/web.php       daftar alamat halaman
 
 docker/              konfigurasi lokal

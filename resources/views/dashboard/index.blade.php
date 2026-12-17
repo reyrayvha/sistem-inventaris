@@ -1,4 +1,4 @@
-<x-app-layout title="Dashboard Inventaris">
+<x-app-layout title="Dashboard Inventaris" page="dashboard">
     <div class="max-w-6xl space-y-6">
         <div>
             <h1 class="text-2xl font-bold text-slate-900">Dashboard Inventaris</h1>
@@ -12,7 +12,7 @@
                     <span class="text-xs font-medium text-slate-500">Total Jenis Barang</span>
                     <span class="text-xs text-slate-400">📦</span>
                 </div>
-                <div class="mt-2 text-2xl font-bold text-slate-900">{{ $totalItems ?? 4 }}</div>
+                <div id="total-barang" class="mt-2 text-2xl font-bold text-slate-900">-</div>
             </div>
 
             <div class="rounded-xl bg-white p-5 border border-slate-200/80 shadow-2xs">
@@ -20,7 +20,7 @@
                     <span class="text-xs font-medium text-slate-500">Total Supplier</span>
                     <span class="text-xs text-slate-400">🚚</span>
                 </div>
-                <div class="mt-2 text-2xl font-bold text-slate-900">{{ $totalSuppliers ?? 2 }}</div>
+                <div id="total-supplier" class="mt-2 text-2xl font-bold text-slate-900">-</div>
             </div>
 
             <div class="rounded-xl bg-white p-5 border border-slate-200/80 shadow-2xs">
@@ -28,7 +28,7 @@
                     <span class="text-xs font-medium text-slate-500">Total Log Mutasi</span>
                     <span class="text-xs text-slate-400">🕒</span>
                 </div>
-                <div class="mt-2 text-2xl font-bold text-slate-900">{{ $totalHistories ?? 6 }}</div>
+                <div id="total-riwayat" class="mt-2 text-2xl font-bold text-slate-900">-</div>
             </div>
 
             <div class="rounded-xl bg-amber-50/70 p-5 border border-amber-200 shadow-2xs">
@@ -36,7 +36,7 @@
                     <span class="text-xs font-medium text-amber-800">Stok Minimum</span>
                     <span class="text-xs text-amber-600">⚠</span>
                 </div>
-                <div class="mt-2 text-2xl font-bold text-amber-800">{{ $lowStockCount ?? 2 }} Barang</div>
+                <div id="total-minimum" class="mt-2 text-2xl font-bold text-amber-800">-</div>
             </div>
         </div>
 
@@ -59,46 +59,7 @@
                             <th class="py-2.5 px-3 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-xs">
-                        @forelse ($lowStockItems ?? [] as $item)
-                            <tr>
-                                <td class="py-3 px-3 text-slate-500">{{ $item->code }}</td>
-                                <td class="py-3 px-3 font-semibold text-slate-900">{{ $item->name }}</td>
-                                <td class="py-3 px-3 text-slate-500">{{ $item->category->name ?? '-' }}</td>
-                                <td class="py-3 px-3 font-semibold text-rose-600">{{ $item->stock }} {{ $item->unit }}</td>
-                                <td class="py-3 px-3 text-slate-500">{{ $item->min_stock }} {{ $item->unit }}</td>
-                                <td class="py-3 px-3 text-right">
-                                    <a
-                                        href="{{ url('/transactions/stock-in?item_id=' . $item->id) }}"
-                                        class="inline-block rounded-md bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 transition"
-                                    >
-                                        + Restock
-                                    </a>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td class="py-3 px-3 text-slate-500">BRG-002</td>
-                                <td class="py-3 px-3 font-semibold text-slate-900">Keyboard Mechanical</td>
-                                <td class="py-3 px-3 text-slate-500">Elektronik</td>
-                                <td class="py-3 px-3 font-semibold text-rose-600">0 pcs</td>
-                                <td class="py-3 px-3 text-slate-500">5 pcs</td>
-                                <td class="py-3 px-3 text-right">
-                                    <a href="{{ url('/transactions/stock-in') }}" class="inline-block rounded-md bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 transition">+ Restock</a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="py-3 px-3 text-slate-500">BRG-004</td>
-                                <td class="py-3 px-3 font-semibold text-slate-900">Pensil</td>
-                                <td class="py-3 px-3 text-slate-500">ATK</td>
-                                <td class="py-3 px-3 font-semibold text-rose-600">4 pcs</td>
-                                <td class="py-3 px-3 text-slate-500">20 pcs</td>
-                                <td class="py-3 px-3 text-right">
-                                    <a href="{{ url('/transactions/stock-in') }}" class="inline-block rounded-md bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 transition">+ Restock</a>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
+                    <tbody id="daftar-minimum" class="divide-y divide-slate-100 text-xs"></tbody>
                 </table>
             </div>
         </div>
