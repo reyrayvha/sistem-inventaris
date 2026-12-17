@@ -145,7 +145,7 @@ Login sebagai Administrator.
 | ID | Skenario | Langkah | Hasil diharapkan | Hasil sebenarnya | Status | Bukti |
 |---|---|---|---|---|---|---|
 | T-26 | Tampilan responsif | Ubah ukuran jendela browser ke lebar desktop, tablet (~768 px), dan ponsel (~375 px) pada dashboard dan satu halaman form | Tata letak menyesuaikan, tidak ada konten terpotong | Lebar desktop dan tablet menyesuaikan, lebar ponsel ada konten terpotong | Tidak sesuai | `bukti/T-26.png` |
-| T-27 | Pengujian online | Ulangi T-01, T-13, T-16, dan T-21 di `https://sistemstok.my.id` | Hasil sama dengan lokal; alamat memakai HTTPS (gembok valid) | Login dan HTTPS, input barang masuk (+10 pada BRG-001), ditolak barang keluar karena melebihi stok (999), dan ekspor PDF berhasil, tetapi, ekspor Excel gagal dengan pesan 'Terjadi kesalahan pada server. Coba lagi nanti.' | Tidak sesuai | `bukti/T-27a.png`, `bukti/T-27b.png` |
+| T-27 | Pengujian online | Ulangi T-01, T-13, T-16, dan T-21 di `https://sistemstok.my.id` | Hasil sama dengan lokal; alamat memakai HTTPS (gembok valid) | Login dan HTTPS, input barang masuk (+10 pada BRG-001), ditolak barang keluar karena melebihi stok (999), serta unduh PDF dan Excel berhasil | Sesuai | `bukti/T-27.png` |
 
 ---
 
@@ -171,9 +171,9 @@ Status di laporan dinyatakan **Sesuai** hanya jika semua skenario terkait di Bag
 | No | Temuan | ID terkait | Penanggung jawab | Status perbaikan |
 |---|---|---|---|---|
 | 1 | Tampilan belum menyesuaikan layar ponsel (375px) sehingga ada konten yang terpotong | T-26 | Frontend | Belum |
-| 2 | Ekspor laporan Excel gagal di lingkungan online (sistemstok.my.id), sedangkan PDF berhasil dan di lokal keduanya aman | T-27 | Backend | Belum |
+| 2 | Ekspor laporan Excel gagal di lingkungan online (sistemstok.my.id), sedangkan PDF berhasil dan di lokal keduanya aman | T-27 | Backend | Sudah |
 
 
 ## 6. Kesimpulan
 
-Dari 27 skenario fungsional yang diuji, 25 skenario berstatus Sesuai dan 2 berstatus Tidak sesuai. Pengujian otomatis: 68 tes lulus dari 68 tes (336 assertions). 
+Dari 27 skenario fungsional yang diuji, 26 skenario berstatus Sesuai dan 1 berstatus Tidak sesuai. Pengujian otomatis: 68 tes lulus dari 68 tes (336 assertions). 
