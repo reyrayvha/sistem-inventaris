@@ -120,3 +120,18 @@ docs/                dokumentasi
 3. Pesan commit diawali `feat:`, `fix:`, `docs:`, atau `chore:`.
 4. Gabungkan lewat pull request dengan minimal 1 reviewer.
 5. Jangan commit file `.env`. Commit `composer.lock` dan `package-lock.json`.
+
+## Domain Proyek
+
+- Domain: `sistemstok.my.id`
+
+## Tim dan Pembagian Peran
+
+| Nama | NIM | Peran |
+|---|---|---|
+| Farhan Fajar Mutaqien | 1247050117 | Anggota Tim |
+| Ferdinan Mahrus | 1247050064 | Anggota Tim |
+| Fikri Ahmad Ramdani | 1247050003 | Ketua / Project Manager |
+| Lia Nurlaila | 1247040039 | Anggota Tim |
+| M. Caesar Rayvha Ul Haque | 1247050130 | Anggota Tim |
+| Meutia Hasna Syahida | 1247050079 | Anggota Tim |
