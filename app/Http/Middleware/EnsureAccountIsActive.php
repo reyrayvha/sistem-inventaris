@@ -20,6 +20,11 @@ class EnsureAccountIsActive
                 $request->session()->invalidate();
             }
 
+            // Halaman web diarahkan ke login; API mendapat balasan JSON.
+            if (! $request->is('api/*')) {
+                return redirect()->route('login');
+            }
+
             throw ApiException::akunNonaktif();
         }
 
