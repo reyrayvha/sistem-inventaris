@@ -114,7 +114,7 @@ class DatabaseSeeder extends Seeder
             'updated_at' => $now,
         ]);
 
-        DB::table('items')->insert([
+        $pensilId = DB::table('items')->insertGetId([
             'category_id' => $atkId,
             'kode_barang' => 'BRG-004',
             'nama_barang' => 'Pensil',
@@ -164,6 +164,27 @@ class DatabaseSeeder extends Seeder
             'jumlah_perubahan' => 25,
             'stok_sebelum' => 0,
             'stok_sesudah' => 25,
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        $trx3Id = DB::table('transactions')->insertGetId([
+            'item_id' => $pensilId,
+            'supplier_id' => $supplier2Id,
+            'user_id' => $adminId,
+            'jenis_transaksi' => 'MASUK',
+            'jumlah' => 4,
+            'tanggal_transaksi' => now(),
+            'keterangan' => 'Stok awal alat tulis',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('stock_histories')->insert([
+            'transaction_id' => $trx3Id,
+            'jumlah_perubahan' => 4,
+            'stok_sebelum' => 0,
+            'stok_sesudah' => 4,
             'created_at' => $now,
             'updated_at' => $now,
         ]);
