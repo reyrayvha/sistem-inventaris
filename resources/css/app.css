@@ -8,7 +8,6 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Tombol redup saat tidak bisa diklik, misalnya selama menunggu balasan server. */
 button:disabled {
     opacity: 0.5;
     cursor: default;

@@ -1,10 +1,7 @@
-// Alat bantu tampilan yang dipakai semua halaman.
 import { api } from './api';
 
 export const adalahAdmin = () => 'admin' in document.body.dataset;
 
-// Membuat elemen HTML. Isinya selalu dianggap teks biasa, jadi data pengguna
-// yang berisi tag HTML tidak akan dijalankan browser (aman dari XSS).
 export function el(tag, atribut = {}, ...isi) {
     const elemen = document.createElement(tag);
 
@@ -31,14 +28,12 @@ export function pesan(teks, berhasil = true) {
     setTimeout(() => kotak.remove(), 5000);
 }
 
-// Error validasi berisi penjelasan per isian; error lain hanya punya satu pesan.
 function penjelasan(error) {
     const daftar = Object.values(error.fields ?? {}).flat();
 
     return daftar.length ? daftar : [error.message];
 }
 
-// Menjalankan aksi dan menampilkan pesannya kalau gagal.
 export async function jalankan(aksi) {
     try {
         await aksi();
@@ -48,7 +43,6 @@ export async function jalankan(aksi) {
     }
 }
 
-// Menghubungkan form dengan aksi. Error ditampilkan di bagian atas form.
 export function saatKirim(form, aksi) {
     const galat = el('div', { class: 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700', role: 'alert' });
 
@@ -58,7 +52,7 @@ export function saatKirim(form, aksi) {
         const tombol = form.querySelector('[type="submit"]');
 
         galat.remove();
-        tombol.disabled = true; // mencegah tersimpan dua kali
+        tombol.disabled = true;
 
         try {
             await aksi(Object.fromEntries(new FormData(form)));
@@ -73,7 +67,6 @@ export function saatKirim(form, aksi) {
     form.addEventListener('reset', () => galat.remove());
 }
 
-// Satu form untuk tambah dan ubah. Panggil ubah(id, data) untuk mengisinya dengan data lama.
 export function formKelola(form, alamat, nama, selesai) {
     const tombol = form.querySelector('[type="submit"]');
     const batal = form.querySelector('[data-batal]');
@@ -112,7 +105,6 @@ export function formKelola(form, alamat, nama, selesai) {
             form.scrollIntoView({ block: 'center' });
             form.querySelector('input').focus({ preventScroll: true });
         },
-        // Dipanggil setelah data dihapus, supaya form tidak mengubah data yang sudah tidak ada.
         batalJika(dataId) {
             if (id === dataId) {
                 modeTambah();
@@ -133,7 +125,6 @@ export async function hapus(alamat, nama, selesai) {
     });
 }
 
-// Sel tabel.
 export const sel = (isi, kelas = 'text-slate-500') => el('td', { class: `py-3 px-3 ${kelas}` }, isi);
 export const SEL_TEBAL = 'font-semibold text-slate-900';
 
@@ -156,11 +147,9 @@ export function isiPilihan(select, data, label, pertama) {
         el('option', { value: '' }, pertama),
         ...data.map((baris) => el('option', { value: baris.id }, label(baris))),
     );
-    // Pilihan sebelumnya dipertahankan kalau datanya masih ada.
     select.value = data.some((baris) => String(baris.id) === dipilih) ? dipilih : '';
 }
 
-// Tombol Sebelumnya/Berikutnya untuk daftar yang datanya banyak.
 export function isiHalaman(wadah, meta, pindah) {
     const tombol = (label, tujuan) => {
         const hasil = el('button', {
@@ -182,8 +171,6 @@ export function isiHalaman(wadah, meta, pindah) {
     );
 }
 
-// Kalau filter diganti cepat, balasan lama bisa datang belakangan.
-// Hanya hasil dari permintaan terakhir yang ditampilkan.
 export function hanyaTerbaru(ambil, tampilkan) {
     let nomor = 0;
 
@@ -197,7 +184,6 @@ export function hanyaTerbaru(ambil, tampilkan) {
     };
 }
 
-// Waktu dari API berformat UTC, ditampilkan sebagai WIB.
 export const waktuWib = (iso) => new Date(iso).toLocaleString('id-ID', {
     timeZone: 'Asia/Jakarta',
     dateStyle: 'medium',

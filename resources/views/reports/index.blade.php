@@ -8,10 +8,10 @@
 
             <div class="flex items-center gap-2">
                 <button type="button" data-unduh="pdf" class="rounded-lg bg-rose-600 px-4 py-2 text-xs font-medium text-white hover:bg-rose-700 transition cursor-pointer">
-                    📄 Unduh PDF
+                    Unduh PDF
                 </button>
                 <button type="button" data-unduh="xlsx" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-medium text-white hover:bg-emerald-700 transition cursor-pointer">
-                    📊 Unduh Excel
+                    Unduh Excel
                 </button>
             </div>
         </div>

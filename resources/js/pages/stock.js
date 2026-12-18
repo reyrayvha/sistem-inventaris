@@ -29,7 +29,6 @@ export default async function stock() {
         isiPilihan(form.elements.item_id, data, (barang) => `${namaBarang(barang)} (Sistem: ${barang.stok_saat_ini})`, 'Pilih barang');
     }
 
-    // Pencarian menunggu sebentar sampai selesai mengetik.
     let tunggu;
 
     filter.addEventListener('input', () => {

@@ -5,7 +5,6 @@
             <p class="mt-0.5 text-xs text-slate-500">Kelola daftar kategori dan master data barang</p>
         </div>
 
-        {{-- Daftar Kategori --}}
         <div class="rounded-xl bg-white p-6 border border-slate-200/80 shadow-2xs space-y-4">
             <h2 class="text-sm font-semibold text-slate-900">Daftar Kategori</h2>
 
@@ -46,7 +45,6 @@
         </div>
 
         @admin
-        {{-- Tambah Barang Baru --}}
         <div class="rounded-xl bg-white p-6 border border-slate-200/80 shadow-2xs space-y-4">
             <h2 class="text-sm font-semibold text-slate-900">Tambah Barang Baru</h2>
 
@@ -113,7 +111,6 @@
         </div>
         @endadmin
 
-        {{-- Tabel Barang --}}
         <div class="rounded-xl bg-white p-6 border border-slate-200/80 shadow-2xs overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>

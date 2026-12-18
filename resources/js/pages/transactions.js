@@ -15,7 +15,6 @@ function hubungkanForm(alamat, jenis, label) {
 
         form().reset();
         pesan(`${jenis} berhasil disimpan. Stok ${transaksi.item.nama_barang}: ${transaksi.stok_sebelum} → ${transaksi.stok_sesudah} ${transaksi.item.satuan}.`);
-        // Dimuat ulang supaya angka stok di pilihan selalu terbaru.
         await muatBarang(label);
     });
 }
@@ -29,7 +28,6 @@ export async function barangMasuk() {
 
     isiPilihan(form().elements.supplier_id, supplier, (baris) => baris.nama_supplier, 'Pilih supplier');
 
-    // Datang dari tombol "+ Restock" di dashboard: barangnya langsung terpilih.
     const barangId = new URLSearchParams(location.search).get('item_id');
 
     if (barangId) {

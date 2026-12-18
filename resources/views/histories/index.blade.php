@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900">Riwayat Pergerakan Stok</h1>
-                <p class="mt-0.5 text-xs text-slate-500">🔒 Catatan audit permanen (tidak dapat diubah maupun dihapus sesuai aturan bisnis)</p>
+                <p class="mt-0.5 text-xs text-slate-500"> Catatan audit permanen (tidak dapat diubah maupun dihapus sesuai aturan bisnis)</p>
             </div>
 
             <select
