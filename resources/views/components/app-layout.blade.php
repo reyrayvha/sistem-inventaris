@@ -29,14 +29,12 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased" data-page="{{ $page }}" @if ($admin) data-admin @endif>
     <div class="relative min-h-screen md:flex">
-        {{-- Overlay gelap saat sidebar terbuka di mobile --}}
         <div
             id="sidebar-backdrop"
             class="fixed inset-0 z-30 hidden bg-slate-900/50 transition-opacity md:hidden"
             aria-hidden="true"
         ></div>
 
-        {{-- Sidebar --}}
         <aside
             id="sidebar"
             class="fixed inset-y-0 left-0 z-40 flex w-60 max-w-[80vw] -translate-x-full flex-col justify-between border-r border-slate-200/80 bg-white transition-transform duration-200 ease-out md:static md:w-60 md:shrink-0 md:translate-x-0"
@@ -77,7 +75,6 @@
                 </nav>
             </div>
 
-            {{-- Info User & Logout --}}
             <div class="border-t border-slate-200/70 p-4">
                 <div class="text-xs font-semibold text-slate-800">
                     {{ auth()->user()->nama }}
@@ -96,9 +93,7 @@
             </div>
         </aside>
 
-        {{-- Main Content --}}
         <div class="flex min-w-0 flex-1 flex-col">
-            {{-- Topbar Mobile (hanya muncul di < md / 375px) --}}
             <header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200/80 bg-white px-4 py-3 md:hidden">
                 <div class="flex items-center gap-2.5">
                     <button
@@ -124,7 +119,6 @@
         </div>
     </div>
 
-    {{-- Notifikasi berhasil/gagal, diisi oleh resources/js/ui.js --}}
     <div id="pesan" role="status" aria-live="polite" class="fixed right-4 top-4 z-50 max-w-sm space-y-2 sm:right-6 sm:top-6"></div>
 
     <script>
