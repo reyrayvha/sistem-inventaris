@@ -1,5 +1,3 @@
-// Titik masuk JavaScript. Tiap halaman menulis namanya di <body data-page="...">,
-// lalu file yang sesuai di folder pages/ dijalankan.
 import { api } from './api';
 import { jalankan } from './ui';
 import dashboard from './pages/dashboard';

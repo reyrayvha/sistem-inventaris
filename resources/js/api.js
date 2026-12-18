@@ -1,5 +1,3 @@
-// Satu-satunya tempat halaman memanggil API. Daftar alamatnya ada di docs/API-CONTRACT.md.
-
 export class ApiError extends Error {
     constructor(status, error) {
         super(error.message);
@@ -9,7 +7,6 @@ export class ApiError extends Error {
     }
 }
 
-// Laravel menaruh token CSRF di cookie; token itu dikirim balik lewat header.
 function tokenCsrf() {
     const cookie = document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='));
 
@@ -44,7 +41,6 @@ async function kirim(method, alamat, data) {
     const isi = await respons.json().catch(() => null);
     const error = isi?.error ?? { code: 'SERVER_ERROR', message: 'Terjadi kesalahan pada server. Coba lagi nanti.' };
 
-    // Sesi habis, atau akun dinonaktifkan saat sedang dipakai.
     const harusLogin = respons.status === 401 || error.code === 'ACCOUNT_INACTIVE';
 
     if (harusLogin && location.pathname !== '/login') {
@@ -58,7 +54,6 @@ async function kirim(method, alamat, data) {
     throw new ApiError(respons.status, error);
 }
 
-// Filter yang kosong tidak ikut dikirim.
 function denganFilter(alamat, filter = {}) {
     const query = new URLSearchParams(Object.entries(filter).filter(([, nilai]) => nilai)).toString();
 

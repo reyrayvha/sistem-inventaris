@@ -41,7 +41,6 @@ export default async function users() {
             : lencana('Nonaktif', 'bg-slate-200 text-slate-600')),
         el('td', { class: 'py-3 px-3 text-right space-x-3' },
             tombolAksi('Reset Password', `Reset password ${user.nama}`, 'text-blue-600', () => bukaReset(user)),
-            // Admin tidak bisa menonaktifkan akunnya sendiri.
             user.id === idSaya ? null : tombolAksi(
                 user.is_active ? 'Nonaktifkan' : 'Aktifkan',
                 `${user.is_active ? 'Nonaktifkan' : 'Aktifkan'} ${user.nama}`,
@@ -66,7 +65,6 @@ export default async function users() {
         await api.patch(`/users/${dipilih.id}/password`, data);
         dialog.close();
         pesan(`Password ${dipilih.nama} berhasil diganti.`);
-        // Kalau yang diganti password sendiri, sesi ini ikut dihapus dan pengguna diarahkan ke login.
         await muat();
     });
 
